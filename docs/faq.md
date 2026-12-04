@@ -60,6 +60,16 @@ text for figures that will be shrunk.
 
 ## Data
 
+**Do I need to say whether my file has error bars?**
+No. As in Grace, the file decides: a GROMACS `@TYPE xydy` line gives error bars, and so does a
+header that names a column as an error (`# time counts error`). Everything else opens as ordinary
+curves, one per column, so time series never get error bars by accident. See
+[How columns are used](guide/data.md#how-columns-are-used).
+
+**A file does not open.**
+CactusPlot shows a message saying why: the file could not be read, or it contains no numbers. If a
+file opens without any message but looks wrong, please report it with the file.
+
 **My file is not read correctly.**
 Open it with **File ▸ Import Data**: the dialog shows how many blocks, rows and columns were found.
 The common causes are:
@@ -87,6 +97,16 @@ Commands that are not understood are skipped with a warning on standard error
 [Command language](reference/command-language.md).
 
 ## Installation and start-up
+
+**Which version do I have?**
+Run `cactusplot -version`, or open **Help ▸ About**. Both show the version, the commit and the
+build number, e.g. `CactusPlot 0.9.0 (commit d6381e8, build 15)`. Include this line in bug reports.
+
+**I installed a newer `.deb`, but nothing changed.**
+Early packages were all called version 0.9.0, so the package manager could keep the copy already
+installed. Packages now carry the build number (for example `0.9.0-15`) and replace older ones. If
+in doubt, reinstall: `sudo apt install --reinstall ./cactusplot_*.deb`, then check
+`cactusplot -version`.
 
 **Windows says "Windows protected your PC".**
 The installer is not signed with a paid certificate. Click **More info ▸ Run anyway**.
